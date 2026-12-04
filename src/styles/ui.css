@@ -1,0 +1,781 @@
+/* ==========================================================================
+   The world's HTML layer: canvas, brand, nav bar, side panel, speech bubble.
+   Everything here sits on top of the WebGL canvas.
+   ========================================================================== */
+
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(175deg, #ffe3b8 0%, #f6eddf 45%, #e9d4b4 100%);
+}
+
+.world[hidden] {
+  display: none;
+}
+
+.world__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.world-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font-body);
+}
+
+.world-ui > * {
+  pointer-events: auto;
+}
+
+/* --- brand, top left ---------------------------------------------------- */
+
+.hud-brand {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hud-brand__text {
+  display: grid;
+  line-height: 1.15;
+}
+
+.hud-brand__name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.hud-brand__sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* --- controls, top right ------------------------------------------------ */
+
+.hud-controls {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.3rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: blur(8px);
+  border-radius: 99px;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.hud-btn:hover {
+  background: var(--card);
+  transform: translateY(-1px);
+  border-color: var(--terracotta);
+}
+
+.hud-btn--lang b {
+  font-weight: 600;
+}
+
+.hud-btn--lang span {
+  opacity: 0.35;
+}
+
+/* --- walking hint, bottom left ------------------------------------------ */
+
+.hud-hint {
+  position: absolute;
+  left: 1.4rem;
+  bottom: calc(var(--navbar-h) + 1.1rem);
+  max-width: 17rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  transition: opacity 0.5s var(--ease);
+}
+
+.hud-hint.is-faded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- nav bar, bottom centre --------------------------------------------- */
+
+.navbar {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+  max-width: calc(100vw - 2rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navbar::-webkit-scrollbar {
+  display: none;
+}
+
+.navbar__btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  border-radius: 99px;
+  padding: 0.52rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.navbar__btn:hover {
+  background: color-mix(in srgb, var(--sand) 40%, transparent);
+  color: var(--ink);
+}
+
+.navbar__btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* --- side panel --------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--panel-w);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--card) 0%, var(--paper) 100%);
+  border-left: 1px solid var(--line);
+  box-shadow: -18px 0 50px -28px rgba(107, 74, 58, 0.5);
+  transform: translateX(101%);
+  transition: transform 0.55s var(--ease);
+  will-change: transform;
+}
+
+.panel.is-open {
+  transform: translateX(0);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel__head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel__eyebrow {
+  margin: 0 0 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.panel__sub {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+.panel__close {
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.panel__close:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.panel__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.4rem 1.6rem 2.5rem;
+  scrollbar-width: thin;
+}
+
+.panel__body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.panel__body::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+
+.panel__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* panel content pieces */
+
+.p-portrait {
+  margin: 0 0 1.2rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper-3);
+  box-shadow: var(--shadow-soft);
+}
+
+.p-facts {
+  margin: 1.2rem 0 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.p-facts > div {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.p-facts dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.p-facts dd {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.p-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.p-card {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+button.p-card:hover {
+  transform: translateX(-3px);
+  border-color: var(--terracotta);
+  box-shadow: var(--shadow-lift);
+}
+
+.p-card__meta {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.p-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.25;
+}
+
+.p-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.p-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  border: 0;
+  background: transparent;
+  padding: 0.3rem 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+}
+
+.p-back:hover {
+  color: var(--ink);
+}
+
+.p-detail h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.p-detail .p-card__meta {
+  margin-bottom: 0.8rem;
+}
+
+.p-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 1.4rem;
+}
+
+.p-timeline li {
+  position: relative;
+}
+
+.p-timeline li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.25rem - 6px);
+  top: 0.45rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--paper);
+  border: 2.5px solid var(--terracotta);
+}
+
+.p-timeline li.is-past::before {
+  border-color: var(--ink-faint);
+}
+
+.p-period {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin: 0 0 0.1rem;
+}
+
+.p-timeline li.is-past .p-period {
+  color: var(--ink-faint);
+}
+
+.p-role {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.p-org {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.p-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+}
+
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.p-shot {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.p-shot figcaption {
+  padding: 0.45rem 0.6rem 0.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.p-contact {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.p-contact li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.p-contact span {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.p-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.p-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+}
+
+.p-tags li {
+  font-size: 0.72rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--olive) 16%, transparent);
+  color: var(--olive-deep);
+}
+
+.p-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.6rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--gold) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  font-size: 0.75rem;
+}
+
+/* --- Lumi's speech bubble ----------------------------------------------- */
+
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 19rem;
+  padding: 0.65rem 0.95rem;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lift);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink);
+  transform: translate(-50%, -100%) scale(0.92);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.bubble.is-on {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--card);
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.bubble__who {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.1rem;
+}
+
+/* --- tighter at smaller desktop sizes ----------------------------------- */
+
+@media (max-width: 1180px) {
+  :root {
+    --panel-w: min(430px, 48vw);
+  }
+
+  .hud-brand__sub {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Premium pass - finer glass, a quieter nav, a warmer panel edge.
+   Same selectors as above, so these simply refine them.
+   ========================================================================== */
+
+.hud-btn,
+.navbar,
+.hud-hint,
+.hud-brand {
+  background: color-mix(in srgb, var(--card) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid rgba(255, 250, 242, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(74, 45, 30, 0.08),
+    0 14px 40px -18px rgba(74, 45, 30, 0.45);
+}
+
+.navbar {
+  padding: 0.3rem;
+  gap: 0.1rem;
+}
+
+.navbar__btn {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.86rem;
+  padding: 0.55rem 1.05rem;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.navbar__btn.is-active {
+  background: linear-gradient(180deg, #4a3438 0%, var(--ink) 100%);
+  color: #fff6e8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px -8px rgba(58, 42, 46, 0.7);
+}
+
+.navbar__btn:focus-visible,
+.hud-btn:focus-visible,
+.panel__close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.hud-btn {
+  text-transform: none;
+  letter-spacing: 0.03em;
+  font-size: 0.82rem;
+}
+
+/* the brand sits on the same glass as the controls, so it stays legible on
+   the night sky as well as the day one */
+.hud-brand {
+  padding: 0.35rem 1rem 0.35rem 0.4rem;
+  border-radius: 99px;
+}
+
+.hud-brand__name {
+  font-size: 1.12rem;
+  letter-spacing: -0.005em;
+}
+
+.panel {
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(233, 169, 77, 0.10), transparent 60%),
+    linear-gradient(180deg, var(--card) 0%, var(--paper) 100%);
+  box-shadow: -30px 0 80px -40px rgba(74, 45, 30, 0.55);
+}
+
+/* a hairline of gold where the panel meets the world */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(233, 169, 77, 0.7) 30%, rgba(233, 169, 77, 0.7) 70%, transparent);
+}
+
+.panel__title {
+  font-size: 2.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.p-card {
+  border-color: rgba(58, 42, 46, 0.09);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__btn,
+  .p-card {
+    transition: none;
+  }
+}
+
+/* camera prop: a quick flash */
+.world-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 30% 70%, #fff, rgba(255, 248, 235, 0.85) 40%, rgba(255, 240, 210, 0));
+  opacity: 0;
+}
+
+.world-flash.is-on {
+  animation: world-flash 0.6s ease-out;
+}
+
+@keyframes world-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.world__canvas { cursor: grab; }
+
+/* --- panel, tidied: narrower, nothing on top of it, an obvious close ---- */
+
+:root {
+  --panel-w: min(400px, 34vw);
+}
+
+/* the language and classic-view buttons used to sit over the panel's close
+   button; while a section is open they move to the panel's left edge */
+.hud-controls,
+.navbar {
+  transition: right 0.55s var(--ease), left 0.55s var(--ease);
+}
+
+.world-ui:has(.panel.is-open) .hud-controls {
+  right: calc(var(--panel-w) + 1.1rem);
+}
+
+.world-ui:has(.panel.is-open) .navbar {
+  left: calc((100% - var(--panel-w)) / 2);
+  max-width: calc(100% - var(--panel-w) - 2rem);
+}
+
+.panel__head {
+  padding: 1.2rem 1.3rem 0.9rem;
+}
+
+.panel__title {
+  font-size: 1.6rem;
+}
+
+.panel__sub {
+  font-size: 0.85rem;
+}
+
+.panel__close {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff6e8;
+  box-shadow: 0 6px 16px -8px rgba(58, 42, 46, 0.8);
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.panel__close:hover {
+  background: var(--terracotta-deep);
+  border-color: var(--terracotta-deep);
+  transform: rotate(90deg);
+}
+
+.panel__body {
+  padding: 1.1rem 1.3rem 2rem;
+  font-size: 0.93rem;
+}
+
+/* long text stays short in the panel; the project detail view and the
+   classic page carry the full version */
+.p-list .p-card p,
+.p-timeline .p-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.panel__body > .p-portrait:first-child {
+  max-width: 220px;
+}
+
+.hud-btn--icon {
+  padding: 0.48rem;
+  width: 2.3rem;
+  justify-content: center;
+}

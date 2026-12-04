@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marita Gereige · Electrical and Computer Engineering</title>
+    <meta
+      name="description"
+      content="Marita Gereige, Electrical and Computer Engineering student at AUB: control and power systems, robotics, embedded systems and AI, as a little 3D campus."
+    />
+    <meta name="theme-color" content="#F8EEE8" />
+    <script>
+      // Light or dark before first paint: the visitor's saved choice, else
+      // their system setting. The 3D world picks this up as day or night.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('mg-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, iMessage, X). These sites want
+         absolute URLs, so og:url and og:image below name the live address.
+         If the site ever moves, change both. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marita Gereige" />
+    <meta property="og:url" content="https://mng26.github.io/portfolio/" />
+    <meta property="og:title" content="Marita Gereige · Electrical and Computer Engineering, AUB" />
+    <meta property="og:description" content="Third-year ECE student at the American University of Beirut: control and power systems, robotics, embedded systems and AI. Explore the portfolio as a little 3D campus." />
+    <meta property="og:image" content="https://mng26.github.io/portfolio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marita Gereige - Electrical and Computer Engineering, American University of Beirut" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured data: lets search engines show her as a person, with her profiles -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Marita Gereige",
+        "jobTitle": "Electrical and Computer Engineering student",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "American University of Beirut" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Beirut", "addressCountry": "LB" },
+        "knowsAbout": ["Control systems", "Power systems", "Robotics", "Embedded systems", "Artificial intelligence"],
+        "email": "mailto:mng11@mail.aub.edu",
+        "sameAs": ["https://linkedin.com/in/marita-gereige", "https://github.com/mng26"]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without blocking the first paint: text shows in the
+         fallback serif for a moment, then swaps (display=swap). -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" /></noscript>
+
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/classic.css" />
+    <link rel="stylesheet" href="/src/styles/ui.css" />
+    <link rel="stylesheet" href="/src/styles/revamp.css" />
+
+    <!--
+      This import map is only here so the site can run with no build step
+      (open it through any static file server). `npm run build` strips it and
+      bundles three.js locally instead - see vite.config.js.
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- Loading screen: monogram + progress bar -->
+    <div id="loader" class="loader" role="status" aria-live="polite">
+      <div class="loader__inner">
+        <div class="loader__mark" id="loader-mark"></div>
+        <p class="loader__name">Marita Gereige</p>
+        <div class="loader__track"><div class="loader__bar" id="loader-bar"></div></div>
+        <p class="loader__label" id="loader-label">Building the campus</p>
+      </div>
+    </div>
+
+    <!-- The 3D world lives here (hidden until it is built) -->
+    <div id="world" class="world" hidden>
+      <canvas id="scene" class="world__canvas"></canvas>
+      <div id="world-ui" class="world-ui"></div>
+    </div>
+
+    <!-- The classic, scrollable one-page portfolio mounts here -->
+    <main id="classic" class="classic" hidden></main>
+
+    <!-- Film grain + vignette for the HTML layers -->
+    <div class="film-overlay" aria-hidden="true"></div>
+
+    <noscript>
+      <div style="padding: 2rem; font-family: Georgia, serif">
+        <h1>Marita Gereige</h1>
+        <p>
+          This portfolio needs JavaScript. You can still reach me at
+          <a href="mailto:mng11@mail.aub.edu">mng11@mail.aub.edu</a>.
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

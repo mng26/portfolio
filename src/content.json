@@ -1,0 +1,502 @@
+{
+  "_readme": "Every piece of text on the site lives in this file. Each visible string is an object with an 'en' and an 'fr' key. Edit the text, save, reload - the 3D world and the classic view both update. Do not rename the top-level keys or the section ids (clocktower, lab, studentcenter, library, postoffice): the 3D code looks them up by name.",
+
+  "meta": {
+    "name": "Marita Gereige",
+    "monogram": "MG",
+    "tagline": {
+      "en": "ECE student · Control and power systems · Robotics, embedded systems and AI",
+      "fr": "Étudiante en génie électrique et informatique · Automatique et systèmes de puissance · Robotique, systèmes embarqués et IA"
+    },
+    "location": { "en": "Beirut, Lebanon", "fr": "Beyrouth, Liban" },
+    "worldName": { "en": "Beirut campus", "fr": "Campus de Beyrouth" }
+  },
+
+  "links": {
+    "email": "mng11@mail.aub.edu",
+    "linkedin": "https://linkedin.com/in/marita-gereige",
+    "linkedinLabel": "linkedin.com/in/marita-gereige",
+    "github": "https://github.com/mng26",
+    "githubLabel": "github.com/mng26",
+    "cv": "cv/Marita-Gereige-CV.pdf"
+  },
+
+  "ui": {
+    "classicView": { "en": "Classic view", "fr": "Vue classique" },
+    "worldView": { "en": "Enter the world", "fr": "Entrer dans le monde" },
+    "loading": { "en": "Building the campus", "fr": "Construction du campus" },
+    "hint": {
+      "en": "WASD or arrow keys to walk · drag to look around · scroll to zoom · click buildings and objects",
+      "fr": "WASD ou les flèches pour marcher · glisse pour tourner · molette pour zoomer · clique sur les bâtiments et les objets"
+    },
+    "mobileNote": {
+      "en": "The 3D campus needs a keyboard and a bigger screen, so here is the whole portfolio on one page. Come visit the world from a computer.",
+      "fr": "Le campus 3D a besoin d'un clavier et d'un écran plus grand : voici donc tout le portfolio sur une seule page. Viens visiter le monde depuis un ordinateur."
+    },
+    "noWebglNote": {
+      "en": "This browser can't run the 3D world, so here is the whole portfolio on one page.",
+      "fr": "Ce navigateur ne peut pas afficher le monde 3D : voici tout le portfolio sur une seule page."
+    },
+    "close": { "en": "Close", "fr": "Fermer" },
+    "readMore": { "en": "Read more", "fr": "En savoir plus" },
+    "allProjects": { "en": "All projects", "fr": "Tous les projets" },
+    "skillsTitle": { "en": "Skills", "fr": "Compétences" },
+    "code": { "en": "Code", "fr": "Code" },
+    "moreDetails": { "en": "Show details", "fr": "Voir les détails" },
+    "lessDetails": { "en": "Hide details", "fr": "Masquer les détails" },
+    "heroLead": { "en": "Currently into", "fr": "En ce moment :" },
+    "heroRoles": {
+      "en": ["control systems", "power systems", "robotics", "embedded systems", "AI"],
+      "fr": ["l'automatique", "les systèmes de puissance", "la robotique", "les systèmes embarqués", "l'IA"]
+    },
+    "scrollCue": { "en": "Scroll", "fr": "Défiler" },
+    "darkTheme": { "en": "Dark mode", "fr": "Mode sombre" },
+    "lightTheme": { "en": "Light mode", "fr": "Mode clair" },
+    "nightMode": { "en": "Switch to night", "fr": "Passer en mode nuit" },
+    "dayMode": { "en": "Switch to day", "fr": "Passer en mode jour" },
+    "downloadCV": { "en": "Download CV", "fr": "Télécharger le CV" },
+    "prevPhoto": { "en": "Previous photo", "fr": "Photo précédente" },
+    "nextPhoto": { "en": "Next photo", "fr": "Photo suivante" },
+    "copyEmail": { "en": "Copy email", "fr": "Copier l'e-mail" },
+    "copied": { "en": "Copied", "fr": "Copié" },
+    "saveContact": { "en": "Save contact", "fr": "Enregistrer le contact" },
+    "flipHint": { "en": "Click the card to flip it", "fr": "Clique sur la carte pour la retourner" },
+    "topicLabel": { "en": "What is it about?", "fr": "C'est à quel sujet ?" },
+    "topics": {
+      "en": ["An internship", "Research", "A project idea", "Just saying hi"],
+      "fr": ["Un stage", "La recherche", "Une idée de projet", "Juste un bonjour"]
+    },
+    "writeEmail": { "en": "Write the email", "fr": "Écrire l'e-mail" },
+    "basedIn": { "en": "Beirut, Lebanon · American University of Beirut", "fr": "Beyrouth, Liban · Université américaine de Beyrouth" },
+    "award": { "en": "Award", "fr": "Distinction" },
+    "present": { "en": "present", "fr": "aujourd'hui" },
+    "quickFacts": { "en": "At a glance", "fr": "En bref" },
+    "photoPending": { "en": "photo coming soon", "fr": "photo à venir" },
+    "footer": {
+      "en": "Designed and coded by Marita Gereige. The world is hand-built with Three.js, with no 3D models downloaded.",
+      "fr": "Conçu et codé par Marita Gereige. Le monde est fait main avec Three.js, sans aucun modèle 3D téléchargé."
+    },
+    "langLabel": { "en": "Language", "fr": "Langue" },
+    "scrollHint": { "en": "Scroll", "fr": "Défiler" }
+  },
+
+  "lumi": {
+    "name": "Lumi",
+    "props": {
+      "camera": { "en": "Click! Marita's camera. Her photos hang in the Darkroom.", "fr": "Clic ! L'appareil de Marita. Ses photos sont dans la chambre noire." },
+      "pi": { "en": "A Raspberry Pi. Tiny computer, big plans.", "fr": "Un Raspberry Pi. Petit ordinateur, grands projets." },
+      "books": { "en": "Textbooks. Control theory is heavier than it looks.", "fr": "Des manuels. L'automatique pèse plus lourd qu'on ne croit." },
+      "coffee": { "en": "Fuel for the next all-nighter. Careful, it's hot.", "fr": "Le carburant de la prochaine nuit blanche. Attention, c'est chaud." },
+      "scope": { "en": "An oscilloscope. Every engineer's favourite window.", "fr": "Un oscilloscope. La fenêtre préférée des ingénieurs." },
+      "notebook": { "en": "Her notebook: block diagrams, Bode plots and doodles.", "fr": "Son carnet : schémas-blocs, diagrammes de Bode et gribouillis." },
+      "bus": { "en": "Beep beep! The campus shuttle never stops.", "fr": "Bip bip ! La navette du campus ne s'arrête jamais." },
+      "fountain": { "en": "Make a wish. Mine is a working PID loop.", "fr": "Fais un vœu. Le mien : un PID qui marche." },
+      "gate": { "en": "The AUB Main Gate. Welcome to campus!", "fr": "La grande porte de l'AUB. Bienvenue sur le campus !" }
+    },
+    "welcome": {
+      "en": "Hi, I'm Lumi. Welcome to AUB! Use WASD or the arrow keys - I'll tag along.",
+      "fr": "Salut, moi c'est Lumi. Bienvenue à l'AUB ! WASD ou les flèches, je te suis."
+    },
+    "clocktower": {
+      "en": "College Hall, AUB's clock tower. Start here - this is me, in about four sentences.",
+      "fr": "College Hall, la tour de l'horloge de l'AUB. Commence ici : c'est moi, en quatre phrases."
+    },
+    "lab": {
+      "en": "The lab. This is where I break things until they work.",
+      "fr": "Le laboratoire. C'est ici que je casse des choses jusqu'à ce qu'elles marchent."
+    },
+    "studentcenter": {
+      "en": "Student center. Half my degree happened in rooms like this one.",
+      "fr": "Le centre étudiant. La moitié de mes études s'est jouée dans des salles comme celle-ci."
+    },
+    "library": {
+      "en": "The library. Transcripts, diplomas and a worrying amount of coffee.",
+      "fr": "La bibliothèque. Relevés de notes, diplômes et une quantité inquiétante de café."
+    },
+    "postoffice": {
+      "en": "The post office. Write to me - I actually reply.",
+      "fr": "La poste. Écris-moi, je réponds vraiment."
+    },
+    "fountain": {
+      "en": "The fountain. I designed the monogram. The water took longer.",
+      "fr": "La fontaine. J'ai dessiné le monogramme. L'eau m'a pris plus longtemps."
+    }
+  },
+
+  "sections": {
+    "clocktower": {
+      "nav": { "en": "About", "fr": "À propos" },
+      "building": { "en": "College Hall", "fr": "College Hall" },
+      "title": { "en": "Hello, I'm Marita", "fr": "Bonjour, moi c'est Marita" },
+      "subtitle": {
+        "en": "Electrical and Computer Engineering · American University of Beirut",
+        "fr": "Génie électrique et informatique · Université américaine de Beyrouth"
+      },
+      "photo": "photos/portrait.jpg",
+      "photoCaption": { "en": "Marita Gereige", "fr": "Marita Gereige" },
+      "intro": {
+        "en": "Third-year Electrical and Computer Engineering student at the American University of Beirut, specializing in control and power systems. I like building things that mix hardware, software and design, and I'm very active in campus life.",
+        "fr": "Étudiante en troisième année de génie électrique et informatique à l'Université américaine de Beyrouth, spécialisée en automatique et systèmes de puissance. J'aime construire des choses qui mêlent le matériel, le logiciel et le design, et je suis très impliquée dans la vie du campus."
+      },
+      "facts": [
+        {
+          "label": { "en": "Studying", "fr": "Études" },
+          "value": { "en": "BE in Electrical and Computer Engineering, AUB, expected 2028", "fr": "Diplôme d'ingénieur en génie électrique et informatique, AUB, prévu en 2028" }
+        },
+        {
+          "label": { "en": "Focus", "fr": "Spécialité" },
+          "value": { "en": "Control and power systems", "fr": "Automatique et systèmes de puissance" }
+        },
+        {
+          "label": { "en": "Also into", "fr": "Aussi" },
+          "value": { "en": "Robotics, embedded systems, AI and medical imaging", "fr": "Robotique, systèmes embarqués, IA et imagerie médicale" }
+        },
+        {
+          "label": { "en": "Off the clock", "fr": "En dehors" },
+          "value": { "en": "Film photography, student societies, design", "fr": "Photographie argentique, associations étudiantes, design" }
+        },
+        {
+          "label": { "en": "Languages", "fr": "Langues" },
+          "value": { "en": "Arabic (native), English and French (full professional)", "fr": "Arabe (langue maternelle), anglais et français (professionnel complet)" }
+        }
+      ]
+    },
+
+    "lab": {
+      "nav": { "en": "Projects", "fr": "Projets" },
+      "building": { "en": "Engineering lab", "fr": "Laboratoire d'ingénierie" },
+      "title": { "en": "Projects", "fr": "Projets" },
+      "subtitle": {
+        "en": "Things I built, broke and rebuilt - hackathons, research and coursework.",
+        "fr": "Des choses que j'ai construites, cassées et reconstruites : hackathons, recherche et projets de cours."
+      },
+      "projects": [
+        {
+          "id": "addesh",
+          "title": { "en": "Addesh (قدّيش): socket-level energy cost monitor", "fr": "Addesh (قدّيش) : compteur du coût de l'énergie, prise par prise" },
+          "org": { "en": "Raspberry Pi Competition, Beirut", "fr": "Concours Raspberry Pi, Beyrouth" },
+          "date": { "en": "September 2026", "fr": "Septembre 2026" },
+          "summary": {
+            "en": "A plug-in monitor that shows what each appliance actually costs on Lebanon's private generator power. Built in three hours and pitched with a live demo.",
+            "fr": "Un boîtier à brancher qui montre ce que chaque appareil coûte réellement sur le courant des générateurs privés au Liban. Construit en trois heures et présenté avec une démo en direct."
+          },
+          "body": {
+            "en": "Lebanese households pay for generator power by the ampere, so a single appliance can quietly eat a whole subscription. Addesh (Lebanese Arabic for \"how much?\") measures the load at the socket and turns it into the number people actually recognise: cost. Python on a Raspberry Pi drives the GPIO sensing, an LCD readout, a servo gauge and a buzzer that warns you before you trip the breaker, with a Flask web dashboard for the live view and the history. Designed, wired, coded and pitched inside the competition's three-hour window.",
+            "fr": "Au Liban, les foyers paient le courant du générateur à l'ampère : un seul appareil peut donc engloutir tout un abonnement. Addesh (« combien ? » en arabe libanais) mesure la charge à la prise et la traduit dans l'unité que tout le monde comprend vraiment : le coût. Un programme Python sur Raspberry Pi gère la mesure via les GPIO, un afficheur LCD, une jauge à servomoteur et un buzzer qui prévient avant de faire sauter le disjoncteur, avec un tableau de bord web en Flask pour le suivi en direct et l'historique. Conçu, câblé, codé et présenté dans les trois heures du concours."
+          },
+          "tags": ["Python", "Raspberry Pi", "GPIO", "Flask", "Hardware"],
+          "image": "",
+          "link": "",
+          "award": { "en": "", "fr": "" }
+        },
+        {
+          "id": "3ayn",
+          "title": { "en": "3ayn: AI vision assistant for blind and low-vision users", "fr": "3ayn : assistant visuel par IA pour personnes aveugles et malvoyantes" },
+          "org": { "en": "Amazon Mentorship Program · Team Amazbytes", "fr": "Programme de mentorat Amazon · Équipe Amazbytes" },
+          "date": { "en": "2026", "fr": "2026" },
+          "summary": {
+            "en": "A wearable vision assistant with a companion view for guardians. Second place at the Amazon Industry Program final pitch.",
+            "fr": "Un assistant visuel portable avec une vue compagnon pour les proches. Deuxième place au pitch final du programme Amazon Industry."
+          },
+          "body": {
+            "en": "3ayn (\"eye\") pairs an ESP32-based wearable with a cloud vision pipeline that describes the world out loud, plus a guardian view so a family member can check in. I led UI/UX in Figma across seven screens, then built the guardian and user monitoring interfaces, implemented the AWS and machine-learning components behind the ESP32 system, and deployed the guardian viewer through GitHub and AWS Amplify. Tuning the polling strategy cut the round-trip latency noticeably, which is the difference between a description that helps and one that arrives too late.",
+            "fr": "3ayn (« œil ») associe un objet portable à base d'ESP32 à une chaîne de vision dans le cloud qui décrit le monde à voix haute, avec une vue dédiée aux proches pour prendre des nouvelles. J'ai dirigé l'UI/UX sur Figma pour sept écrans, puis développé les interfaces de suivi côté utilisateur et côté proche, mis en place les composants AWS et d'apprentissage automatique derrière le système ESP32, et déployé le visualiseur via GitHub et AWS Amplify. L'optimisation de la stratégie d'interrogation a nettement réduit la latence : c'est toute la différence entre une description utile et une description qui arrive trop tard."
+          },
+          "tags": ["Figma", "AWS", "Amplify", "Machine learning", "ESP32", "UI/UX"],
+          "image": "",
+          "link": "",
+          "award": { "en": "2nd place (silver), Amazon Industry Program final pitch", "fr": "2e place (argent), pitch final du programme Amazon Industry" }
+        },
+        {
+          "id": "ms-lesion",
+          "title": { "en": "New MS lesion segmentation with longitudinal MRI and a 2.5D Attention U-Net", "fr": "Segmentation de nouvelles lésions de SEP par IRM longitudinale et U-Net attentionnel 2.5D" },
+          "org": { "en": "Vertically Integrated Project, AUB · sole author", "fr": "Vertically Integrated Project, AUB · seule autrice" },
+          "date": { "en": "2025 – present", "fr": "2025 – aujourd'hui" },
+          "summary": {
+            "en": "Detecting new multiple sclerosis lesions from registered longitudinal MRI of AUBMC patients. Dice improved from 0.355 to 0.429 over a 2D U-Net baseline.",
+            "fr": "Détection de nouvelles lésions de sclérose en plaques à partir d'IRM longitudinales recalées de patients de l'AUBMC. Le Dice passe de 0,355 à 0,429 par rapport à une base 2D U-Net."
+          },
+          "body": {
+            "en": "Radiologists compare a patient's MRI with an earlier scan to spot the lesions that are genuinely new, which is slow and easy to get wrong. I built a 2.5D Attention U-Net in PyTorch that takes registered longitudinal pairs and segments only the new lesions, lifting the Dice score from 0.355 with a 2D U-Net baseline to 0.429. The work is mine end to end: preprocessing and registration, architecture, training and evaluation. I am now scaling it to a new 100-patient dataset, exploring further attention techniques, and preparing model predictions for radiologist validation.",
+            "fr": "Pour repérer les lésions réellement nouvelles, les radiologues comparent l'IRM d'un patient à un examen antérieur : c'est long et facile à manquer. J'ai développé un U-Net attentionnel 2.5D en PyTorch qui prend des paires longitudinales recalées et segmente uniquement les nouvelles lésions, faisant passer le score de Dice de 0,355 (base 2D U-Net) à 0,429. Tout le travail est le mien, de bout en bout : prétraitement et recalage, architecture, entraînement et évaluation. Je passe maintenant à un nouveau jeu de données de 100 patients, j'explore d'autres techniques d'attention et je prépare les prédictions du modèle pour validation par les radiologues."
+          },
+          "tags": ["PyTorch", "Attention U-Net", "Medical imaging", "Research"],
+          "image": "",
+          "link": "https://github.com/mng26/ms-lesion-segmentation",
+          "award": { "en": "", "fr": "" }
+        },
+        {
+          "id": "bms-ogero",
+          "title": { "en": "BMS field study: OGERO central office and outside plant", "fr": "Étude de terrain BMS : central OGERO et réseau extérieur" },
+          "org": { "en": "EECE 475 Building Management Systems · team term project, AUB", "fr": "EECE 475 Building Management Systems · projet d'équipe, AUB" },
+          "date": { "en": "Fall 2026", "fr": "Automne 2026" },
+          "summary": {
+            "en": "How a real telecom facility keeps running through Lebanon's outages, studied on site at an OGERO central office and the Ras El Nabaa outside plant.",
+            "fr": "Comment une véritable installation télécom continue de fonctionner malgré les coupures au Liban, étudiée sur place dans un central OGERO et sur le réseau extérieur de Ras El Nabaa."
+          },
+          "body": {
+            "en": "Our team studied the electrical and building management systems of a working telecom site through field visits to an OGERO central office and the Ras El Nabaa outside plant in Beirut. I covered the power backbone: the protection system, the battery plant, the UPS and the backup generator, and how they hand over to each other so the telecom equipment never sees the gap during Lebanon's frequent outages. Seeing a real DC plant and transfer scheme up close made the course's single-line diagrams mean something.",
+            "fr": "Notre équipe a étudié les systèmes électriques et de gestion technique d'un site télécom en activité, lors de visites de terrain dans un central OGERO et sur le réseau extérieur de Ras El Nabaa à Beyrouth. Je me suis occupée de l'épine dorsale électrique : système de protection, batteries, onduleur et groupe électrogène de secours, et de la façon dont ils se relaient pour que les équipements télécom ne voient jamais la coupure, pourtant fréquente au Liban. Voir de près une vraie installation en courant continu et son schéma de transfert a donné du sens aux schémas unifilaires du cours."
+          },
+          "tags": ["Power systems", "UPS and batteries", "Protection", "Field study"],
+          "image": "",
+          "link": "",
+          "award": { "en": "", "fr": "" }
+        },
+        {
+          "id": "gantry",
+          "title": { "en": "Anti-sway gantry controller", "fr": "Commande anti-balancement d'un portique" },
+          "org": { "en": "EECE 460 Control Systems · group course project, AUB", "fr": "EECE 460 Systèmes asservis · projet de groupe, AUB" },
+          "date": { "en": "Fall 2026", "fr": "Automne 2026" },
+          "summary": {
+            "en": "Modeling and controlling a cart-pendulum gantry so the load stops swinging. Dynamics derived by hand, model built in Simulink.",
+            "fr": "Modélisation et commande d'un portique chariot-pendule pour que la charge cesse de balancer. Dynamique établie à la main, modèle construit sous Simulink."
+          },
+          "body": {
+            "en": "A gantry crane is a cart with a pendulum hanging off it, and moving the cart quickly leaves the load swinging for a long time afterwards. I derived the cart-pendulum dynamics using Newton's laws, and we built the model in Simulink to design and test control that moves the load fast and leaves it still at the end. A clean lesson in how much of control engineering is getting the model honest before you touch the controller.",
+            "fr": "Un portique, c'est un chariot auquel pend un pendule : le déplacer vite laisse la charge balancer longtemps après. J'ai établi la dynamique chariot-pendule à partir des lois de Newton, et nous avons construit le modèle sous Simulink pour concevoir et tester une commande qui déplace la charge rapidement et la laisse immobile à l'arrivée. Une belle leçon : en automatique, l'essentiel consiste à obtenir un modèle honnête avant de toucher au correcteur."
+          },
+          "tags": ["Control systems", "Simulink", "Modeling", "MATLAB"],
+          "image": "",
+          "link": "",
+          "award": { "en": "", "fr": "" }
+        },
+        {
+          "id": "ai-lab-assistant",
+          "title": { "en": "AI lab assistant platform", "fr": "Plateforme d'assistant de laboratoire par IA" },
+          "org": { "en": "HSIL Hackathon", "fr": "Hackathon HSIL" },
+          "date": { "en": "TODO: add the dates", "fr": "TODO : ajouter les dates" },
+          "summary": {
+            "en": "TODO: one or two lines on what this platform does.",
+            "fr": "TODO : une ou deux lignes sur ce que fait cette plateforme."
+          },
+          "body": {
+            "en": "TODO: write a short paragraph here - the problem, what you built, your role, what you used. Edit it in src/content.json under sections.lab.projects, the entry with id \"ai-lab-assistant\".",
+            "fr": "TODO : écrire ici un court paragraphe - le problème, ce que tu as construit, ton rôle, les outils utilisés. À modifier dans src/content.json, sous sections.lab.projects, l'entrée dont l'id est « ai-lab-assistant »."
+          },
+          "tags": ["Hackathon", "AI"],
+          "image": "",
+          "link": "",
+          "award": { "en": "", "fr": "" }
+        }
+      ]
+    },
+
+    "studentcenter": {
+      "nav": { "en": "Experience", "fr": "Expérience" },
+      "building": { "en": "Student center", "fr": "Centre étudiant" },
+      "title": { "en": "Experience and leadership", "fr": "Expérience et engagement" },
+      "subtitle": {
+        "en": "Student societies, teaching, and the committees that keep a campus running.",
+        "fr": "Associations étudiantes, enseignement et les comités qui font tourner un campus."
+      },
+      "roles": [
+        {
+          "role": { "en": "Head of Admissions", "fr": "Responsable des admissions" },
+          "org": { "en": "AI Mission (AIM), an MSFEA initiative, AUB", "fr": "AI Mission (AIM), initiative de la MSFEA, AUB" },
+          "period": { "en": "Nov 2026 – Jan 2027", "fr": "Nov. 2026 – janv. 2027" },
+          "body": {
+            "en": "I set the admission and judging criteria for the AI Research and AI Impact tracks, and lead two Admissions Managers.",
+            "fr": "Je définis les critères d'admission et d'évaluation des filières AI Research et AI Impact, et j'encadre deux responsables des admissions."
+          }
+        },
+        {
+          "role": { "en": "Social Media and Webmaster Lead", "fr": "Responsable réseaux sociaux et webmestre" },
+          "org": { "en": "WIE IEEE AUB", "fr": "WIE IEEE AUB" },
+          "period": { "en": "2026 – present", "fr": "2026 – aujourd'hui" },
+          "body": {
+            "en": "I run the chapter's website and social media, and led the WIE stand at Earth Market Day and the IEEE × WIE gathering. Previously WIE Agent (2025–2026).",
+            "fr": "Je gère le site web et les réseaux sociaux du chapitre, et j'ai dirigé le stand WIE à l'Earth Market Day et la rencontre IEEE × WIE. Auparavant agente WIE (2025-2026)."
+          }
+        },
+        {
+          "role": { "en": "Webmaster", "fr": "Webmestre" },
+          "org": { "en": "Engineering Student Society (ESS), AUB", "fr": "Engineering Student Society (ESS), AUB" },
+          "period": { "en": "2026 – present", "fr": "2026 – aujourd'hui" },
+          "body": {
+            "en": "I maintain the ESS website on WordPress. Previously on the ESS Annual Gala marketing team (2025).",
+            "fr": "J'entretiens le site de l'ESS sous WordPress. Auparavant dans l'équipe marketing du gala annuel de l'ESS (2025)."
+          }
+        },
+        {
+          "role": { "en": "Associate Head of Tech", "fr": "Responsable adjointe technique" },
+          "org": { "en": "AUB Yearbook", "fr": "AUB Yearbook" },
+          "period": { "en": "2026 – present", "fr": "2026 – aujourd'hui" },
+          "body": {
+            "en": "Previously on the 2025–2026 tech team: the photo-booking form, photo delivery to students, and Capsule Video storage.",
+            "fr": "Auparavant dans l'équipe technique 2025-2026 : formulaire de réservation des photos, livraison des photos aux étudiants et stockage des Capsule Videos."
+          }
+        },
+        {
+          "role": { "en": "Online eChallenges Subhead", "fr": "Sous-responsable des eChallenges en ligne" },
+          "org": { "en": "AUB Rally Paper", "fr": "AUB Rally Paper" },
+          "period": { "en": "2026 – present", "fr": "2026 – aujourd'hui" },
+          "body": {
+            "en": "I plan and run the Instagram challenges that teams complete during the rally.",
+            "fr": "Je conçois et j'anime les défis Instagram que les équipes relèvent pendant le rallye."
+          }
+        },
+        {
+          "role": { "en": "ML bootcamp and mentorship programme", "fr": "Bootcamp et programme de mentorat en apprentissage automatique" },
+          "org": { "en": "Amazon · AUB", "fr": "Amazon · AUB" },
+          "period": { "en": "2026 – present", "fr": "2026 – aujourd'hui" },
+          "body": {
+            "en": "Hands-on machine learning training, which I am now putting to work in the mentorship competition.",
+            "fr": "Une formation pratique en apprentissage automatique, que je mets maintenant à l'épreuve dans le concours de mentorat."
+          }
+        },
+        {
+          "role": { "en": "Teaching Assistant, EECE 210 Circuit Analysis", "fr": "Assistante d'enseignement, EECE 210 Analyse des circuits" },
+          "org": { "en": "American University of Beirut", "fr": "Université américaine de Beyrouth" },
+          "period": { "en": "2026", "fr": "2026" },
+          "body": {
+            "en": "Led problem-solving sessions, prepared worked solutions and kept a homework tracker.",
+            "fr": "Animation des séances d'exercices, rédaction de corrigés détaillés et suivi des devoirs."
+          }
+        },
+        {
+          "role": { "en": "Social Media Officer", "fr": "Chargée des réseaux sociaux" },
+          "org": { "en": "IEEE AUB", "fr": "IEEE AUB" },
+          "period": { "en": "2025 – 2026", "fr": "2025 – 2026" },
+          "body": {
+            "en": "I created and organised the chapter's content for events, initiatives and club updates.",
+            "fr": "Je créais et organisais les contenus du chapitre pour les événements, les initiatives et les actualités du club."
+          }
+        },
+        {
+          "role": { "en": "AI Starter Kit", "fr": "AI Starter Kit" },
+          "org": { "en": "American University of Beirut", "fr": "Université américaine de Beyrouth" },
+          "period": { "en": "2025", "fr": "2025" },
+          "body": {
+            "en": "A first hands-on introduction to the fundamentals of artificial intelligence.",
+            "fr": "Une première introduction pratique aux fondamentaux de l'intelligence artificielle."
+          }
+        },
+        {
+          "role": { "en": "Volunteer", "fr": "Bénévole" },
+          "org": { "en": "Doda Initiative", "fr": "Doda Initiative" },
+          "period": { "en": "", "fr": "" },
+          "body": { "en": "School visits.", "fr": "Visites dans les écoles." }
+        },
+        {
+          "role": { "en": "Technical team member", "fr": "Membre de l'équipe technique" },
+          "org": { "en": "Robotics Club, AUB", "fr": "Club de robotique, AUB" },
+          "period": { "en": "2026", "fr": "2026" },
+          "body": {
+            "en": "Hands-on engineering work with the club's technical team.",
+            "fr": "Travail d'ingénierie pratique au sein de l'équipe technique du club."
+          }
+        },
+        {
+          "role": { "en": "Advisor, 19th GC MUN, 13th MAL and 8th MEU", "fr": "Conseillère, 19e GC MUN, 13e MAL et 8e MEU" },
+          "org": { "en": "Lebanese American University", "fr": "Université libano-américaine" },
+          "period": { "en": "2023 – 2024", "fr": "2023 – 2024" },
+          "body": {
+            "en": "I coached delegates on diplomacy, public speaking and negotiation.",
+            "fr": "J'ai accompagné les délégués en diplomatie, prise de parole en public et négociation."
+          }
+        },
+        {
+          "role": { "en": "National Mathematics Olympiad (AEFE)", "fr": "Olympiades nationales de mathématiques (AEFE)" },
+          "org": { "en": "Lycée Nahr Ibrahim", "fr": "Lycée Nahr Ibrahim" },
+          "period": { "en": "2023", "fr": "2023" },
+          "body": {
+            "en": "Competed in the national round. Copie remarquée, bonne participation.",
+            "fr": "Participation à l'épreuve nationale. Copie remarquée, bonne participation."
+          }
+        },
+        {
+          "role": { "en": "Member, Conseil de Vie Lycéenne", "fr": "Membre du Conseil de Vie Lycéenne" },
+          "org": { "en": "Collège Notre-Dame de Lourdes des Frères Maristes, Jbeil – Amchit", "fr": "Collège Notre-Dame de Lourdes des Frères Maristes, Jbeil – Amchit" },
+          "period": { "en": "2022 – 2024", "fr": "2022 – 2024" },
+          "body": {
+            "en": "Student representation: organising initiatives and keeping the school a place people wanted to work together in.",
+            "fr": "Représentation des élèves : organisation d'initiatives et entretien d'un climat de travail collaboratif."
+          }
+        },
+        {
+          "role": { "en": "Class representative", "fr": "Déléguée de classe" },
+          "org": { "en": "Collège Notre-Dame de Lourdes des Frères Maristes, Jbeil – Amchit", "fr": "Collège Notre-Dame de Lourdes des Frères Maristes, Jbeil – Amchit" },
+          "period": { "en": "2021 – 2024", "fr": "2021 – 2024" },
+          "body": {
+            "en": "Elected three years running, for grades 10, 11 and 12. I set up the channels between students and faculty, and argued the students' case.",
+            "fr": "Élue trois années de suite, en seconde, première et terminale. J'ai mis en place les canaux entre les élèves et le corps enseignant, et porté leurs demandes."
+          }
+        },
+        {
+          "role": { "en": "Delegate, 10th GC Model UN (middle school)", "fr": "Déléguée, 10e GC Model UN (collège)" },
+          "org": { "en": "Lebanese American University", "fr": "Université libano-américaine" },
+          "period": { "en": "2019 – 2020", "fr": "2019 – 2020" },
+          "body": {
+            "en": "Diplomacy Award in the ICJ committee.",
+            "fr": "Prix de la diplomatie au sein de la commission CIJ."
+          }
+        }
+      ]
+    },
+
+    "library": {
+      "nav": { "en": "Education", "fr": "Formation" },
+      "building": { "en": "Library", "fr": "Bibliothèque" },
+      "title": { "en": "Education", "fr": "Formation" },
+      "subtitle": { "en": "Where the paperwork comes from.", "fr": "D'où viennent les diplômes." },
+      "entries": [
+        {
+          "degree": { "en": "BE in Electrical and Computer Engineering", "fr": "Diplôme d'ingénieur en génie électrique et informatique" },
+          "school": { "en": "American University of Beirut", "fr": "Université américaine de Beyrouth" },
+          "period": { "en": "Expected 2028", "fr": "Prévu en 2028" },
+          "details": [
+            { "en": "Specialization: control and power systems", "fr": "Spécialisation : automatique et systèmes de puissance" },
+            { "en": "Coursework across control, power, embedded systems, digital design and machine learning", "fr": "Cours en automatique, énergie, systèmes embarqués, conception numérique et apprentissage automatique" }
+          ]
+        },
+        {
+          "degree": { "en": "Lebanese Baccalaureate (General Sciences) and French Baccalaureate", "fr": "Baccalauréat libanais (sciences générales) et baccalauréat français" },
+          "school": { "en": "Collège Notre-Dame de Lourdes des Frères Maristes, Jbeil – Amchit", "fr": "Collège Notre-Dame de Lourdes des Frères Maristes, Jbeil – Amchit" },
+          "period": { "en": "2024", "fr": "2024" },
+          "details": [
+            { "en": "High distinction: mention très bien avec félicitations du jury", "fr": "Mention très bien avec félicitations du jury" },
+            { "en": "18.01/20 — first in my section, second in the year", "fr": "18,01/20 — première de ma section, deuxième de la promotion" }
+          ]
+        }
+      ]
+    },
+
+    "postoffice": {
+      "nav": { "en": "Contact", "fr": "Contact" },
+      "building": { "en": "Post office", "fr": "La poste" },
+      "title": { "en": "Get in touch", "fr": "Me contacter" },
+      "subtitle": {
+        "en": "Internships, research, or a project idea you want to talk through.",
+        "fr": "Stage, recherche, ou une idée de projet dont vous voulez discuter."
+      },
+      "note": {
+        "en": "I read everything that lands in my inbox and I reply, usually within a couple of days.",
+        "fr": "Je lis tout ce qui arrive dans ma boîte et je réponds, généralement en deux ou trois jours."
+      }
+    }
+  },
+
+  "skills": [
+    {
+      "label": { "en": "Programming", "fr": "Programmation" },
+      "items": ["Python", "C++ (OOP)", "Linux (Bash)", "Git / GitHub", "Docker", "OpenCV", "Flask", "Assembly (RISC-V)", "Verilog"]
+    },
+    {
+      "label": { "en": "Hardware", "fr": "Matériel" },
+      "items": ["Raspberry Pi", "ESP32", "PSpice"]
+    },
+    {
+      "label": { "en": "AI and cloud", "fr": "IA et cloud" },
+      "items": ["PyTorch", "Medical image segmentation", "AWS (Amplify)"]
+    },
+    {
+      "label": { "en": "Design and media", "fr": "Design et médias" },
+      "items": ["Figma", "Canva", "WordPress", "CapCut", "Photography"]
+    },
+    {
+      "label": { "en": "Languages", "fr": "Langues" },
+      "items": ["Arabic (native)", "English (full professional)", "French (full professional)"]
+    }
+  ]
+}
