@@ -1,0 +1,27 @@
+# Netlify build settings, so importing this repository needs no configuration:
+# Netlify reads this file and knows what to run and what to publish.
+#
+# Netlify installs dependencies and builds on its own machines, so nothing
+# needs Node locally.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# The site is one page; its #section links are handled in the browser, so no
+# redirect rules are needed. Netlify serves dist/404.html for unknown paths
+# on its own.
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    # Hashed filenames, so these can be cached hard
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
