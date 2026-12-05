@@ -1,4 +1,4 @@
-# Marmaris' Campus
+# Marita's Campus
 
 The portfolio of **Marita Gereige** as a little 3D campus sitting on a desk,
 with a classic one-page version for anyone who would rather just read.
